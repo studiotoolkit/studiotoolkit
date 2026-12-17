@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to `@studiotoolkit/color-palette` are documented here.
+
+## [1.1.2] — Unreleased
+
+### Fixed
+
+- **Short hex and hex without `#` rendered the wrong swatch colours (Defect 1).**
+  Shorthand such as `#abc` was drawn as flat grey or black, and hex without the `#` such as `aabbcc` was drawn as a different hue. No error was shown, and the hex label still printed the original value, so labels didn't match their swatches.
+  Colours are now normalised before saturation and brightness are applied. `#rgb`, `#rrggbb`, `rgb` and `rrggbb`, in any letter case, now render identically in every layout (`table`, `square`, `circle`, `triangle`, `block`) and every band (`parts` 1–3).
+
+### Changed
+
+- **Colours that aren't hex are now drawn as given instead of turning grey.** Values such as `red` or `rgb(10, 20, 30)` are shown unchanged, without the saturation/brightness adjustment. A `console.warn` is logged once per value so you can spot them.
+
+### Added
+
+- Regression tests for shorthand, `#`-less, uppercase and non-hex colour input across all layouts and `parts` settings.

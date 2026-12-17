@@ -29,11 +29,39 @@ interface ColorPaletteProps {
 
 // ─── Color math (zero dependencies) ───────────────────────────────────
 
+/**
+ * Normalise a CSS hex colour to lowercase "#rrggbb".
+ * Accepts "#rgb", "#rrggbb", "rgb", "rrggbb" (# optional, any case).
+ * Returns null for anything else.
+ */
+const normaliseHex = (raw: string): string | null => {
+  if (typeof raw !== "string") return null;
+  const h = raw.trim().replace(/^#/, "").toLowerCase();
+  if (/^[0-9a-f]{3}$/.test(h)) {
+    return "#" + h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  }
+  if (/^[0-9a-f]{6}$/.test(h)) return "#" + h;
+  return null;
+};
+
+/** Expects a normalised "#rrggbb" string (see normaliseHex). */
 const hexToRgb = (hex: string): { r: number; g: number; b: number } => ({
   r: parseInt(hex.slice(1, 3), 16) / 255,
   g: parseInt(hex.slice(3, 5), 16) / 255,
   b: parseInt(hex.slice(5, 7), 16) / 255,
 });
+
+// Warn once per invalid value, so re-renders don't flood the console.
+const warnedInvalid = new Set<string>();
+const warnInvalidColor = (value: string) => {
+  const key = String(value);
+  if (warnedInvalid.has(key)) return;
+  warnedInvalid.add(key);
+  console.warn(
+    `[ColorPalette] "${key}" is not a hex color ("#rgb" or "#rrggbb"); ` +
+      "rendering it unchanged without saturation/brightness adjustment.",
+  );
+};
 
 const rgbToHex = ({ r, g, b }: { r: number; g: number; b: number }): string =>
   "#" +
@@ -104,7 +132,12 @@ const applySB = (
   saturation: number,
   brightness: number,
 ): string => {
-  const rgb = hexToRgb(hex);
+  const normalised = normaliseHex(hex);
+  if (normalised === null) {
+    warnInvalidColor(hex);
+    return hex;
+  }
+  const rgb = hexToRgb(normalised);
   const hsl = rgbToHsl(rgb);
   const clampedSat = Math.max(0, Math.min(100, saturation));
   const clampedBri = Math.max(0, Math.min(100, brightness));
