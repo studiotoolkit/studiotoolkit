@@ -1,3 +1,4 @@
+import { hexToRgb01 as parseHex } from "../utils/hex";
 /**
  * ImageGenerator
  * Extracts color palettes from image pixel data using 10 algorithms:
@@ -106,11 +107,7 @@ const labChroma = (lab: Lab): number =>
 // Hex utilities
 // ─────────────────────────────────────────────────────────────
 
-const hexToRgb = (hex: string): RGB => ({
-  r: parseInt(hex.slice(1, 3), 16) / 255,
-  g: parseInt(hex.slice(3, 5), 16) / 255,
-  b: parseInt(hex.slice(5, 7), 16) / 255,
-});
+const hexToRgb = (hex: string): RGB => parseHex(hex);
 
 const rgbToHex = ({ r, g, b }: RGB): string => {
   const f = (c: number) =>

@@ -1,3 +1,4 @@
+import { hexToRgb01 as parseHex } from "../utils/hex";
 /**
  * DataVisualsGenerator
  * Generates 7 data visualization palette types from a square input:
@@ -111,11 +112,7 @@ const oklchToOklab = ({ L, C, H }: LCH): Lab => ({
 // Hex utilities
 // ─────────────────────────────────────────────────────────────
 
-const hexToRgb = (hex: string): RGB => ({
-  r: parseInt(hex.slice(1, 3), 16) / 255,
-  g: parseInt(hex.slice(3, 5), 16) / 255,
-  b: parseInt(hex.slice(5, 7), 16) / 255,
-});
+const hexToRgb = (hex: string): RGB => parseHex(hex);
 
 const rgbToHex = ({ r, g, b }: RGB): string => {
   const f = (c: number) =>

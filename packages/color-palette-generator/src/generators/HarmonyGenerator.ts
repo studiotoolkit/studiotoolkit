@@ -1,3 +1,4 @@
+import { hexToRgb01 as parseHex } from "../utils/hex";
 // --- Types & Interfaces ---
 
 interface HSL {
@@ -17,9 +18,7 @@ interface PaletteOutput {
 // --- Utility Functions ---
 
 const hexToHsl = (hex: string): HSL => {
-  const r = parseInt(hex.slice(1, 3), 16) / 255;
-  const g = parseInt(hex.slice(3, 5), 16) / 255;
-  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const { r, g, b } = parseHex(hex);
   const max = Math.max(r, g, b),
     min = Math.min(r, g, b);
   let h = 0,

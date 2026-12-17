@@ -1,3 +1,4 @@
+import { hexToRgb01 as parseHex, normaliseHex } from "../utils/hex";
 /**
  * select60-30-10.ts
  * ─────────────────────────────────────────────────────────────────────────────
@@ -160,35 +161,11 @@ const _oklabToRgb = (L: number, a: number, b: number) => {
 
 /**
  * Normalise any CSS hex string to a lowercase "#rrggbb" string.
- * Accepts "#rgb", "#rrggbb", "rgb", "rrggbb" (# optional, case-insensitive).
- *
- * FIX 2: Added explicit typeof guard so non-string inputs produce a clear
- * TypeError rather than a confusing "raw.trim is not a function" crash.
+ * Shared with every other generator via utils/hex.ts (Issue #1).
  */
-const _normaliseHex = (raw: string): string => {
-  // FIX 2 ↓
-  if (typeof raw !== "string") {
-    throw new TypeError(
-      `Color must be a string, got ${typeof raw}: ${JSON.stringify(raw)}`,
-    );
-  }
-  const h = raw.trim().replace(/^#/, "").toLowerCase();
-  if (/^[0-9a-f]{3}$/.test(h)) {
-    return "#" + h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-  }
-  if (/^[0-9a-f]{6}$/.test(h)) {
-    return "#" + h;
-  }
-  throw new RangeError(
-    `Invalid hex color: "${raw}" — expected "#rgb" or "#rrggbb"`,
-  );
-};
+const _normaliseHex = normaliseHex;
 
-const _hexToRgb = (hex: string) => ({
-  r: parseInt(hex.slice(1, 3), 16) / 255,
-  g: parseInt(hex.slice(3, 5), 16) / 255,
-  b: parseInt(hex.slice(5, 7), 16) / 255,
-});
+const _hexToRgb = (hex: string) => parseHex(hex);
 
 const _rgbToHex = (r: number, g: number, b: number): string => {
   const f = (c: number) =>

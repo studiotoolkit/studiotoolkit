@@ -1,3 +1,4 @@
+import { hexToRgb01 as parseHex, isValidHex, normaliseHex } from "../utils/hex";
 /**
  * RadiumGenerator
  * Accepts any color palette JSON structure and returns the same structure
@@ -58,11 +59,7 @@ const delinearize = (c: number): number =>
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 
-const hexToRgb01 = (hex: string): RGB => ({
-  r: parseInt(hex.slice(1, 3), 16) / 255,
-  g: parseInt(hex.slice(3, 5), 16) / 255,
-  b: parseInt(hex.slice(5, 7), 16) / 255,
-});
+const hexToRgb01 = (hex: string): RGB => parseHex(hex);
 
 const rgbToHex = ({ r, g, b }: RGB): string => {
   const f = (c: number) =>
@@ -360,15 +357,13 @@ const buildTintShadeRamp = (lch: LCH, n: number): string[] =>
 // Base-color extraction
 // ─────────────────────────────────────────────────────────────
 
-const HEX_RE = /^#[0-9a-fA-F]{6}$/;
-
 /**
- * Returns the first valid 6-digit hex string from an array.
- * Falls back to `#ff0000` if none is found.
+ * Returns the first valid hex colour ("#rgb" / "#rrggbb", "#" optional) from
+ * an array, normalised to "#rrggbb". Falls back to `#ff0000` if none is found.
  */
 const extractColorFromArray = (colors: string[]): string => {
   for (const color of colors) {
-    if (HEX_RE.test(color)) return color;
+    if (isValidHex(color)) return normaliseHex(color);
   }
   return "#ff0000";
 };

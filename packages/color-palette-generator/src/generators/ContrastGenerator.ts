@@ -1,3 +1,4 @@
+import { hexToRgb01 as parseHex } from "../utils/hex";
 /**
  * Contrast-Based (Accessibility) Color Palette Generator
  * Implements: contrastScale, accessible, wcag, apca, colorBlindSafe, colorTokenized, highContrast
@@ -45,11 +46,7 @@ interface PaletteOutput {
 
 // --- Base Utilities ---
 
-const hexToRgb = (hex: string): ColorRGB => ({
-  r: parseInt(hex.slice(1, 3), 16) / 255,
-  g: parseInt(hex.slice(3, 5), 16) / 255,
-  b: parseInt(hex.slice(5, 7), 16) / 255,
-});
+const hexToRgb = (hex: string): ColorRGB => parseHex(hex);
 
 const rgbToHex = ({ r, g, b }: ColorRGB): string => {
   const f = (c: number) =>

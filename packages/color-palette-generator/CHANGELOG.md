@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to `@studiotoolkit/color-palette-generator` are documented here.
+
+## [1.2.0] — Unreleased
+
+### Fixed
+
+- **Short hex and hex without `#` produced broken colours (Issue #1).**
+  Several generators and colour utilities only understood the full `#rrggbb` form. Shorthand such as `#fff`, or hex without the `#` such as `ffffff`, gave `NaN` values, `#NaNNaNNaN` palettes, or silently wrong colours. For example, `getReadableTextColor("#fff")` picked white text for a white background.
+  All colour inputs now go through one shared parser. `#rgb`, `#rrggbb`, `rgb` and `rrggbb`, in any letter case, now give identical results everywhere.
+  Affected: `generateHarmonyPalettes`, `generateContrastPalettes`, `generatePerceptualPalettes`, `generateRadiumColors`, `hexToRgb`, `hexToRgba`, `getLuminance`, `getContrastRatio` and `getReadableTextColor`.
+- **`generateRadiumColors` ignored shorthand base colours.** A base colour like `#abc` was skipped and the palette was built from red (`#ff0000`). It is now used as given.
+- **`getContrastRatio` / `wcagContrast` and `getReadableTextColor` / `bestTextOn` no longer disagree** on the same input. Each pair now reads colours the same way.
+
+### Changed
+
+- **Invalid colour input now throws an error.** Values that aren't valid hex colours, such as `#ggg`, `#12345`, `red` or `""`, now throw a `RangeError` instead of returning `NaN` or a wrong colour. A value that isn't a string throws a `TypeError`. This matches what `select60_30_10` already did. If you pass colours from user input, validate them or catch the error.
+
+### Added
+
+- Regression tests covering shorthand, `#`-less, uppercase and invalid hex input across all colour utilities and generators.
+
+### Known issues
+
+- With a palette size of `1`, `generateContrastPalettes` and `generateDataVisuals` return `NaN` colours and `generatePerceptualPalettes` throws. This predates this release and will be fixed separately.

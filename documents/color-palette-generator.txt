@@ -1,0 +1,43 @@
+@studiotoolkit/color-palette-generator: short hex (#fff) and #-less hex produce #NaNNaNNaN palettes and NaN luminance
+ #1
+
+ In @studiotoolkit/color-palette-generator, select60_30_10, wcagContrast, and bestTextOn accept #rgb and #-less hex strings, while the other generators and color utilities (hexToRgb, hexToRgba, getLuminance, getContrastRatio, getReadableTextColor) assume 7-character #rrggbb input and silently return NaN, #NaNNaNNaN palettes, or shifted RGB channels.
+
+Save as repro.mjs and run npm install @studiotoolkit/color-palette-generator@1.1.1 && node repro.mjs:
+
+import {
+  hexToRgb,
+  getLuminance,
+  getContrastRatio,
+  wcagContrast,
+  getReadableTextColor,
+  bestTextOn,
+  generateHarmonyPalettes,
+  generateContrastPalettes,
+} from "@studiotoolkit/color-palette-generator";
+
+console.log(hexToRgb("#fff"));
+console.log(getLuminance("#fff"));
+console.log(getContrastRatio("#fff", "#000"), wcagContrast("#fff", "#000"));
+console.log(getReadableTextColor("#fff"), bestTextOn("#fff"));
+console.log(generateHarmonyPalettes({ base: ["#abc"] }).complementary);
+console.log(generateContrastPalettes({ base: ["#abc"] }, 5).wcag);
+
+console.log(hexToRgb("ffffff"));
+console.log(getLuminance("ffffff"));
+Actual output:
+
+{ r: 255, g: 15, b: NaN }
+NaN
+NaN 21
+#ffffff #111111
+[ '#NaNNaNNaN', '#NaNNaNNaN' ]
+[ '#000000', '#000000', '#ffffff', '#ffffff', '#000000' ]
+{ r: 255, g: 255, b: 15 }
+0.928144896041306
+Expected: #fff expands to #ffffff per CSS Color 4 (hexToRgb("#fff") -> { r: 255, g: 255, b: 255 }, getLuminance("#fff") -> 1, getContrastRatio("#fff", "#000") -> 21, getReadableTextColor("#fff") -> "#000000" instead of "#ffffff"), #abc produces the same palettes as #aabbcc (["#aabbcc", "#ccbbaa"] for complementary, and a blue-grey WCAG scale instead of black/white), and "ffffff" is either parsed as { r: 255, g: 255, b: 255 } (luminance 1) or rejected with a RangeError as _normaliseHex in select60-30-10.ts does for invalid input.
+
+select60-30-10.ts already normalizes #rgb and optional # via _normaliseHex, whereas the other files under packages/color-palette-generator/src/generators/ slice fixed offsets with parseInt(hex.slice(1, 3), 16) / slice(3, 5) / slice(5, 7).
+
+Versions tested: @studiotoolkit/color-palette-generator@1.1.1 and studiotoolkit/studiotoolkit develop/main (3947cba) on Node.js v26.13.0.
+
