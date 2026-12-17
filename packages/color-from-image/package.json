@@ -1,6 +1,6 @@
 {
   "name": "@studiotoolkit/color-from-image",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "license": "MIT",
   "description": "React component for extracting dominant colors from images using advanced color analysis algorithms",
   "author": "StudioToolkit",
@@ -58,7 +58,7 @@
     "build": "npx tsc --project tsconfig.json && vite build && cp src/ColorFromImage.css dist/style.css",
     "dev": "vite build --watch",
     "clean": "rm -rf dist",
-    "lint": "eslint src --ext .ts,.tsx",
+    "lint": "eslint src",
     "lint:fix": "eslint src --ext .ts,.tsx --fix",
     "test": "vitest run",
     "test:watch": "vitest",
