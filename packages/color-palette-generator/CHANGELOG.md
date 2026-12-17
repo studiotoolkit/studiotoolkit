@@ -12,6 +12,9 @@ All notable changes to `@studiotoolkit/color-palette-generator` are documented h
   Affected: `generateHarmonyPalettes`, `generateContrastPalettes`, `generatePerceptualPalettes`, `generateRadiumColors`, `hexToRgb`, `hexToRgba`, `getLuminance`, `getContrastRatio` and `getReadableTextColor`.
 - **`generateRadiumColors` ignored shorthand base colours.** A base colour like `#abc` was skipped and the palette was built from red (`#ff0000`). It is now used as given.
 - **`getContrastRatio` / `wcagContrast` and `getReadableTextColor` / `bestTextOn` no longer disagree** on the same input. Each pair now reads colours the same way.
+- **A palette size of 1 gave `#NaNNaNNaN`, wrong colours, or a crash (Defect 2).**
+  With `count = 1`, `generatePerceptualPalettes` threw a `TypeError`. `generateContrastPalettes`, `generateDataVisuals` and `generateAlgorithmic` returned `#NaNNaNNaN` for their scale palettes, and `apca` silently returned black.
+  A one-colour scale now returns its starting colour, the same as the first colour for `count = 2`. Output for sizes 2 and above is unchanged.
 
 ### Changed
 
@@ -20,7 +23,4 @@ All notable changes to `@studiotoolkit/color-palette-generator` are documented h
 ### Added
 
 - Regression tests covering shorthand, `#`-less, uppercase and invalid hex input across all colour utilities and generators.
-
-### Known issues
-
-- With a palette size of `1`, `generateContrastPalettes` and `generateDataVisuals` return `NaN` colours and `generatePerceptualPalettes` throws. This predates this release and will be fixed separately.
+- Regression tests for a palette size of 1 across every generator whose output size follows `count`.

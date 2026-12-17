@@ -1,3 +1,4 @@
+import { scaleT } from "../utils/scale";
 import { hexToRgb01 as parseHex } from "../utils/hex";
 /**
  * AlgorithmicGenerator
@@ -368,7 +369,7 @@ const temperature = (base: string, n: number): string[] => {
   const offset = (lch.H - 120 + 360) % 360;
 
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
+    const t = scaleT(i, n);
     const H = (lerp(warmH, coolH, t) + offset) % 360;
     // Lightness peaks in the yellow-white zone (t≈0.35)
     const L = 0.35 + 0.45 * Math.sin(t * Math.PI);
@@ -398,7 +399,7 @@ const bezierInterpolation = (colors: string[], n: number): string[] => {
   labs[2] = lerpLab(labs[2], mid, 0.35);
 
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
+    const t = scaleT(i, n);
     return labToHex(bezierLab(labs[0], labs[1], labs[2], labs[3], t));
   });
 };
@@ -414,7 +415,7 @@ const easeInOut = (base: string, n: number): string[] => {
   const Lmin = 0.28,
     Lmax = 0.88;
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
+    const t = scaleT(i, n);
     const tEased = easeInOutCubic(t);
     const L = lerp(Lmin, Lmax, tEased);
     // Chroma follows a gentle arc — peaks at mid-lightness
@@ -438,7 +439,7 @@ const blackbody = (base: string, n: number): string[] => {
   const Kmax = Math.min(15000, 9000 + hueOffset);
 
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
+    const t = scaleT(i, n);
     const K = lerp(Kmin, Kmax, t);
     return rgbToHex(kelvinToRgb(K));
   });
@@ -484,7 +485,8 @@ const harmonicSeries = (base: string, n: number): string[] => {
     const harmonic = 1 / (i + 1);
     const maxH = 1; // 1/1
     const minH = 1 / n; // 1/n
-    const tH = (harmonic - minH) / (maxH - minH);
+    // A one-colour series has no range to normalise over: use its start (tH = 1).
+    const tH = n <= 1 ? 1 : (harmonic - minH) / (maxH - minH);
     const L = lerp(Lmin, Lmax, tH);
     // Chroma inversely proportional to lightness (darker = more vivid)
     const C = lerp(lch.C * 1.3, lch.C * 0.5, tH);
@@ -525,7 +527,7 @@ const cubehelix = (base: string, n: number): string[] => {
   // Map base hue (0–360) to cubehelix start parameter (0–3)
   const start = (lch.H / 120) % 3;
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
+    const t = scaleT(i, n);
     return rgbToHex(cubehelixRgb(t, start, -1.5, 1.2, 1.0));
   });
 };

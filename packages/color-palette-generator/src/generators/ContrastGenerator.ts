@@ -1,3 +1,4 @@
+import { scaleT } from "../utils/scale";
 import { hexToRgb01 as parseHex } from "../utils/hex";
 /**
  * Contrast-Based (Accessibility) Color Palette Generator
@@ -346,7 +347,7 @@ export const generateContrastPalettes = (
   // 1. contrastScale
   // ─────────────────────────────────────────────────────
   output.contrastScale = Array.from({ length: x }, (_, i) => {
-    const t = i / (x - 1);
+    const t = scaleT(i, x);
     return rgbToHex(hslToRgb({ h: hsl.h, s: hsl.s, l: Math.pow(t, 0.8) }));
   });
 
@@ -411,7 +412,7 @@ export const generateContrastPalettes = (
   {
     const bgWhite: ColorRGB = { r: 1, g: 1, b: 1 };
     output.apca = Array.from({ length: x }, (_, i) => {
-      const t = i / (x - 1);
+      const t = scaleT(i, x);
       const targetLc = lerp(30, 90, t);
       let lo = 0,
         hi = 1.0;

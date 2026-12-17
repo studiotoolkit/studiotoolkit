@@ -1,3 +1,4 @@
+import { scaleT } from "../utils/scale";
 import { hexToRgb01 as parseHex } from "../utils/hex";
 /**
  * DataVisualsGenerator
@@ -151,7 +152,7 @@ const lerpLch = (a: LCH, b: LCH, t: number): LCH => ({
 const sequential = (base: string, n: number): string[] => {
   const lch = hexToLch(base);
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
+    const t = scaleT(i, n);
     return lchToHex({ L: lerp(0.92, 0.25, t), C: lch.C, H: lch.H });
   });
 };
@@ -167,7 +168,7 @@ const diverging = (colorA: string, colorB: string, n: number): string[] => {
   const neutral: LCH = { L: 0.9, C: 0.02, H: lchA.H }; // near-white grey
 
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1); // 0 … 1 across full range
+    const t = scaleT(i, n); // 0 … 1 across full range
     const half = t * 2; // 0 … 2
     if (t <= 0.5) {
       // Left arm: colorA (dark) → neutral (light)
@@ -260,7 +261,7 @@ const spectral = (base: string, n: number): string[] => {
   const Ls = [0.45, 0.6, 0.8, 0.72, 0.62, 0.5, 0.42]; // lightness arc
 
   return Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
+    const t = scaleT(i, n);
     const idx = t * (anchors.length - 1);
     const lo = Math.floor(idx);
     const hi = Math.min(lo + 1, anchors.length - 1);

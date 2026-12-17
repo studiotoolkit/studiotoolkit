@@ -1,3 +1,4 @@
+import { scaleT } from "../utils/scale";
 import { hexToRgb01 as parseHex } from "../utils/hex";
 /**
  * Perceptual Color Space Generator (Final Corrected Version)
@@ -176,7 +177,7 @@ export const generatePerceptualPalettes = (
   techniques.forEach((tech) => {
     const palette: string[] = [];
     for (let i = 0; i < x; i++) {
-      const t = i / (x - 1);
+      const t = scaleT(i, x);
       const scaledT = t * (rgbs.length - 1);
       const idx = Math.min(Math.floor(scaledT), rgbs.length - 2);
       const lt = scaledT - idx;
