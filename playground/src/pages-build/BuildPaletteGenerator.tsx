@@ -252,6 +252,9 @@ console.log(radiumPalette);`;
               cols={30}
               rows={10}
             />
+            <p className="input-format-hint">
+              Colors: <code>#rgb</code> or <code>#rrggbb</code> (<code>#</code> optional, any case).
+            </p>
           </div>
 
           {/* Panel 2: Count + Buttons */}

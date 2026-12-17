@@ -111,6 +111,9 @@ function BuildColorPalette() {
               rows={20}
               className="build-color-palette-textarea"
             />
+            <p className="input-format-hint">
+              Colors: <code>#rgb</code> or <code>#rrggbb</code> (<code>#</code> optional, any case). Other values are shown unchanged.
+            </p>
           </div>
 
           {/* Column 2: Display Settings */}

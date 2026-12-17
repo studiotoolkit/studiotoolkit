@@ -16,6 +16,19 @@ type HarmonyMode =
 
 type DotPosition = 'center' | 'inner' | 'outer';
 
+/**
+ * ColorWheel clamps saturation / brightness to 0–100; clamp here too so the
+ * inputs and the generated code show the value the wheel actually uses.
+ */
+const clampPercent = (value: number): number => Math.max(0, Math.min(100, value));
+
+/** Parses a percentage typed into the code box; null if it isn't a number. */
+const parsePercent = (raw: string | null): number | null => {
+  if (raw === null) return null;
+  const value = Number(raw);
+  return Number.isNaN(value) ? null : clampPercent(value);
+};
+
 export default function BuildColorWheel() {
   // Default values for reset
   const DEFAULT_VALUES = {
@@ -84,11 +97,12 @@ export default function BuildColorWheel() {
       const newHarmonyMode = parseValue('harmonyMode');
       if (newHarmonyMode) setHarmonyMode(newHarmonyMode as HarmonyMode);
 
-      const newSaturation = parseValue('saturation');
-      if (newSaturation) setSaturation(Number(newSaturation));
+      // Unparseable values (e.g. "abc") keep the current setting.
+      const newSaturation = parsePercent(parseValue('saturation'));
+      if (newSaturation !== null) setSaturation(newSaturation);
 
-      const newBrightness = parseValue('brightness');
-      if (newBrightness) setBrightness(Number(newBrightness));
+      const newBrightness = parsePercent(parseValue('brightness'));
+      if (newBrightness !== null) setBrightness(newBrightness);
 
       const newCircleRadius = parseValue('circleRadius');
       if (newCircleRadius) setCircleRadius(Number(newCircleRadius));
@@ -295,7 +309,7 @@ export default function BuildColorWheel() {
                 min="0"
                 max="100"
                 value={saturation}
-                onChange={(e) => setSaturation(+e.target.value)}
+                onChange={(e) => setSaturation(clampPercent(+e.target.value))}
               />
             </label>
 
@@ -306,7 +320,7 @@ export default function BuildColorWheel() {
                 min="0"
                 max="100"
                 value={brightness}
-                onChange={(e) => setBrightness(+e.target.value)}
+                onChange={(e) => setBrightness(clampPercent(+e.target.value))}
               />
             </label>
 
