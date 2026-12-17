@@ -24,3 +24,10 @@ All notable changes to `@studiotoolkit/color-palette-generator` are documented h
 
 - Regression tests covering shorthand, `#`-less, uppercase and invalid hex input across all colour utilities and generators.
 - Regression tests for a palette size of 1 across every generator whose output size follows `count`.
+
+### Dependencies
+
+- `typescript` 6.0.3 → **7.0.2** (the build compiler)
+- `vite` 8.3.6 → **8.4.4**. This fixes a critical Vite advisory ([GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)) where a dev server exposed to the network allowed remote code execution
+
+No change for users: these are development dependencies only. The published JavaScript API is unchanged, and the generated type definitions (`.d.ts`) were compared with TypeScript 6 output and are identical.
