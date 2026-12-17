@@ -62,6 +62,15 @@ const HARMONY_RULES: Record<HarmonyMode, number[]> = {
   simple: [0],
 };
 
+/**
+ * Clamp a percentage prop (saturation / brightness) to 0–100.
+ * NaN or a value that isn't a number falls back to `fallback`.
+ */
+const clampPercent = (value: unknown, fallback: number): number =>
+  typeof value !== "number" || Number.isNaN(value)
+    ? fallback
+    : Math.max(0, Math.min(100, value));
+
 const CONTROL_CONFIG: ControlConfig[] = [
   {
     name: "Harmony Mode",
@@ -203,11 +212,13 @@ export default function ColorWheel({
   const [mode, setMode] = useState<HarmonyMode>(
     (propHarmonyMode || getConfig("harmony-mode").default) as HarmonyMode,
   );
-  const [saturation, setSaturation] = useState(
-    (propSaturation ?? getConfig("saturation").default) as number,
+  const defaultSaturation = getConfig("saturation").default as number;
+  const defaultBrightness = getConfig("brightness").default as number;
+  const [saturation, setSaturation] = useState(() =>
+    clampPercent(propSaturation ?? defaultSaturation, defaultSaturation),
   );
-  const [lightness, setLightness] = useState(
-    (propBrightness ?? getConfig("brightness").default) as number,
+  const [lightness, setLightness] = useState(() =>
+    clampPercent(propBrightness ?? defaultBrightness, defaultBrightness),
   );
 
   // Calculate radius based on canvas size if not explicitly provided
@@ -280,15 +291,15 @@ export default function ColorWheel({
 
   useEffect(() => {
     if (propSaturation !== undefined) {
-      setSaturation(propSaturation);
+      setSaturation(clampPercent(propSaturation, defaultSaturation));
     }
-  }, [propSaturation]);
+  }, [propSaturation, defaultSaturation]);
 
   useEffect(() => {
     if (propBrightness !== undefined) {
-      setLightness(propBrightness);
+      setLightness(clampPercent(propBrightness, defaultBrightness));
     }
-  }, [propBrightness]);
+  }, [propBrightness, defaultBrightness]);
 
   useEffect(() => {
     if (propCircleRadius !== undefined) {
@@ -408,7 +419,12 @@ export default function ColorWheel({
   };
 
   const rgbToHex = (r: number, g: number, b: number): string => {
-    return "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("");
+    // Clamp each channel so the result is always a valid "#rrggbb".
+    const toHex = (x: number) =>
+      Math.max(0, Math.min(255, Math.round(Number.isFinite(x) ? x : 0)))
+        .toString(16)
+        .padStart(2, "0");
+    return "#" + [r, g, b].map(toHex).join("");
   };
 
   const getDotRadius = useCallback((): number => {
