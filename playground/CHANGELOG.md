@@ -6,6 +6,7 @@ All notable changes to the StudioToolkit playground are documented here.
 
 ### Fixed
 
+- **The header now shows the real playground version** (`v1.0.4`) instead of a hardcoded `v1.0`. The version is read from `package.json` at build time, so it updates automatically with each release.
 - **Build Color Wheel: saturation and brightness now match the wheel.** The inputs, and values typed into the code box, are clamped to 0–100, so a value like `150` no longer leaves the input and generated code showing `saturation={150}` while the wheel uses 100. A value that isn't a number (e.g. `saturation={abc}`) keeps the current setting.
 
 ### Added

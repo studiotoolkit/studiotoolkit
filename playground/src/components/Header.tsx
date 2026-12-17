@@ -29,7 +29,7 @@ export default function Header() {
             alt="Studio Toolkit"
             className="header-logo-img"
           />
-          <span className="header-version">v1.0</span>
+          <span className="header-version">v{__APP_VERSION__}</span>
         </NavLink>
 
         <nav className="header-nav">
