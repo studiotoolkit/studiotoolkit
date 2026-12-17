@@ -1,6 +1,6 @@
 {
   "name": "@studiotoolkit/color-palette",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "license": "MIT",
   "description": "React component for displaying and managing color palettes with multiple display modes and customization options",
   "author": "StudioToolkit",
@@ -55,7 +55,7 @@
     "build": "npx tsc --project tsconfig.json && vite build && cp src/ColorPalette.css dist/style.css",
     "dev": "vite build --watch",
     "clean": "rm -rf dist",
-    "lint": "eslint src --ext .ts,.tsx",
+    "lint": "eslint src",
     "lint:fix": "eslint src --ext .ts,.tsx --fix",
     "test": "vitest run",
     "test:watch": "vitest",

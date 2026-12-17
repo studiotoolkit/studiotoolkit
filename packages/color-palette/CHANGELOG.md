@@ -2,7 +2,7 @@
 
 All notable changes to `@studiotoolkit/color-palette` are documented here.
 
-## [1.1.2] — Unreleased
+## [1.1.2] — 2026-12-17
 
 ### Fixed
 
@@ -26,3 +26,9 @@ All notable changes to `@studiotoolkit/color-palette` are documented here.
 - `@types/react` 19.3.0 → 19.3.4
 
 No change for users: these are development dependencies only. The published JavaScript API is unchanged, and the generated type definitions (`.d.ts`) were compared with TypeScript 6 output and are identical.
+
+### Development
+
+- `npm run lint` works again. The script used the removed `--ext` flag and the package had no ESLint config; it now runs `eslint src` with the shared workspace config (`eslint.config.mjs`).
+- `vite.config.ts` and `vitest.config.ts` are now `.mts` files and use `import.meta.dirname`, which removes Vite's config-loader warning. The package keeps shipping CommonJS (`dist/index.js`) and ESM (`dist/index.mjs`).
+- Removed unused initial values that the linter flagged (no behaviour change).
