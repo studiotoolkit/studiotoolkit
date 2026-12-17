@@ -400,9 +400,7 @@ export default function ColorWheel({
     const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
     const m = l - c / 2;
 
-    let r = 0,
-      g = 0,
-      b = 0;
+    let r: number, g: number, b: number;
 
     if (h < 60) [r, g, b] = [c, x, 0];
     else if (h < 120) [r, g, b] = [x, c, 0];
@@ -454,7 +452,7 @@ export default function ColorWheel({
 
   // Generate palette data
   const generatePalette = useCallback((): PaletteOutput => {
-    let colorsList: { h: number; l: number }[] = [];
+    let colorsList: { h: number; l: number }[];
 
     if (mode === "monochromatic") {
       colorsList = [
