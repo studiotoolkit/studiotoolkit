@@ -2,7 +2,7 @@
 
 All notable changes to `@studiotoolkit/color-palette-generator` are documented here.
 
-## [1.2.0] — Unreleased
+## [1.2.0] — 2026-12-17
 
 ### Fixed
 
@@ -31,3 +31,9 @@ All notable changes to `@studiotoolkit/color-palette-generator` are documented h
 - `vite` 8.3.6 → **8.4.4**. This fixes a critical Vite advisory ([GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)) where a dev server exposed to the network allowed remote code execution
 
 No change for users: these are development dependencies only. The published JavaScript API is unchanged, and the generated type definitions (`.d.ts`) were compared with TypeScript 6 output and are identical.
+
+### Development
+
+- `npm run lint` works again. The script used the removed `--ext` flag and the package had no ESLint config; it now runs `eslint src` with the shared workspace config (`eslint.config.mjs`).
+- `vite.config.ts` is now `vite.config.mts` and uses `import.meta.dirname`, which removes Vite's config-loader warning. The package keeps shipping CommonJS (`dist/index.js`) and ESM (`dist/index.mjs`).
+- Removed unused initial values that the linter flagged (no behaviour change).
