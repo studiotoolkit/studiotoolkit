@@ -8,7 +8,8 @@
     "build": "vite build && cp dist/index.html dist/404.html",
     "build:check": "tsc -b && vite build && cp dist/index.html dist/404.html",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "update-stats": "node scripts/update-package-stats.mjs"
   },
   "dependencies": {
     "@studiotoolkit/analog-clock": "workspace:*",

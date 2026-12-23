@@ -34,6 +34,28 @@
   height: 36px;
 }
 
+/* Colors follow the wordmark in studio-toolkit-logo-name.png */
+.header-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: #4a4a4a;
+  white-space: nowrap;
+}
+
+.header-name-accent {
+  background: linear-gradient(
+    90deg,
+    #f98e2b,
+    #fbb016 25%,
+    #7cc142 50%,
+    #27bdb8 75%,
+    #3f6ad8
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 .header-version {
   font-size: 13px;
   font-weight: 600;
@@ -50,6 +72,31 @@
   flex-wrap: wrap;
 }
 
+/* ── Menu colors, taken from the logo and darkened or lightened for contrast ── */
+.menu-pink {
+  --menu-color: #c8245c;
+}
+
+.menu-purple {
+  --menu-color: #7e3fc0;
+}
+
+.menu-blue {
+  --menu-color: #1d5fc4;
+}
+
+.menu-teal {
+  --menu-color: #0b7285;
+}
+
+.menu-green {
+  --menu-color: #1f7a35;
+}
+
+.menu-orange {
+  --menu-color: #b54708;
+}
+
 /* ── Pill groups ── */
 .nav-group {
   display: flex;
@@ -62,7 +109,7 @@
 }
 
 .nav-group a {
-  color: #333;
+  color: var(--menu-color, #333);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -80,8 +127,8 @@
 }
 
 .nav-group a.active {
-  color: #087ea4;
-  background: #ffffff;
+  color: #ffffff;
+  background: var(--menu-color, #087ea4);
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
@@ -220,8 +267,32 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
+[data-theme="dark"] .menu-pink {
+  --menu-color: #ff7fa5;
+}
+
+[data-theme="dark"] .menu-purple {
+  --menu-color: #c79bff;
+}
+
+[data-theme="dark"] .menu-blue {
+  --menu-color: #7db1ff;
+}
+
+[data-theme="dark"] .menu-teal {
+  --menu-color: #5fd0e0;
+}
+
+[data-theme="dark"] .menu-green {
+  --menu-color: #74d68a;
+}
+
+[data-theme="dark"] .menu-orange {
+  --menu-color: #ffab70;
+}
+
 [data-theme="dark"] .nav-group a {
-  color: #ddd;
+  color: var(--menu-color, #ddd);
 }
 
 [data-theme="dark"] .nav-group a:hover {
@@ -229,8 +300,8 @@
 }
 
 [data-theme="dark"] .nav-group a.active {
-  color: #58c4dc;
-  background: #2a2a2a;
+  color: #1a1a1a;
+  background: var(--menu-color, #58c4dc);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -276,12 +347,21 @@
   color: #fff;
 }
 
+[data-theme="dark"] .header-name {
+  color: #eee;
+}
+
 [data-theme="dark"] .header-version {
   color: #aaa;
 }
 
-/* ── Mobile ── */
-@media (max-width: 768px) {
+/* ── Narrow screens: navigation moves to a second row ── */
+@media (max-width: 1140px) {
+  /* Clear the taller fixed header */
+  body {
+    padding-top: 100px;
+  }
+
   .header-container {
     flex-wrap: wrap;
     gap: 10px;
@@ -310,5 +390,15 @@
   .help-dropdown {
     right: auto;
     left: 0;
+  }
+}
+
+@media (max-width: 374px) {
+  .header-container {
+    padding: 0 12px;
+  }
+
+  .header-name {
+    font-size: 16px;
   }
 }

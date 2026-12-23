@@ -1,0 +1,107 @@
+.commit-chart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  min-height: 186px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commit-chart a {
+  position: relative;
+  display: block;
+  border-radius: 6px;
+  color: #555;
+  font-size: 12px;
+  text-align: center;
+}
+
+.commit-chart a:hover,
+.commit-chart a:focus-visible {
+  background: #f4f5f7;
+  color: #222;
+}
+
+.commit-plot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 160px;
+  border-bottom: 1px solid #d5d9e0;
+}
+
+.commit-value {
+  font-weight: 700;
+  color: #333;
+}
+
+.commit-bar {
+  width: 60%;
+  max-width: 24px;
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: #3f6ad8;
+}
+
+.commit-month {
+  display: block;
+  padding: 4px 0;
+}
+
+/* Tooltip */
+.commit-chart a:hover::after,
+.commit-chart a:focus-visible::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Keep the tooltips of the outer months inside the card */
+.commit-chart li:nth-child(-n + 4) a::after {
+  left: 0;
+  transform: none;
+}
+
+.commit-chart li:nth-child(n + 9) a::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+[data-theme="dark"] .commit-value {
+  color: #eee;
+}
+
+[data-theme="dark"] .commit-chart a {
+  color: #b4bac6;
+}
+
+[data-theme="dark"] .commit-chart a:hover,
+[data-theme="dark"] .commit-chart a:focus-visible {
+  background: #3b414c;
+  color: #fff;
+}
+
+[data-theme="dark"] .commit-plot {
+  border-color: #505867;
+}
+
+[data-theme="dark"] .commit-bar {
+  background: #6b93f0;
+}
+
+@media (max-width: 480px) {
+  .commit-chart a {
+    font-size: 10px;
+  }
+}

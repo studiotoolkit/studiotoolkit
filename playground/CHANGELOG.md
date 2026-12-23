@@ -2,6 +2,21 @@
 
 All notable changes to the StudioToolkit playground are documented here.
 
+## [Unreleased]
+
+### Added
+
+- **The header shows the Studio Toolkit name** in the logo's colors, followed by the version.
+- **Package cards on the landing page**, one per npm package, with a preview image, version, number of tests passed, total npm downloads, and links to the demo, npm and source. The content comes from `src/data/packages.json`; versions and test counts come from `src/data/package-stats.json`, which `pnpm --filter colors update-stats` regenerates by running every test suite.
+- **Issue counts on the landing page**: total issues, open defects and closed defects, fetched from GitHub in the browser.
+- **Commits per month on the landing page** for the last 12 months, across the public repositories. Each month links to its activity on GitHub.
+
+### Changed
+
+- The menu items are colored to match the logo, and the current page is filled with its color.
+- The large logo and tagline are removed from the landing page, as the header now shows the name.
+- The page title is now "Studio Toolkit" instead of "Colors".
+
 ## [1.0.4] — 2026-12-17
 
 ### Fixed

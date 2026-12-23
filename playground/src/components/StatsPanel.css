@@ -1,0 +1,65 @@
+.stats-panel {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.stats-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats-panel h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #333;
+}
+
+.app-content .stats-panel p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.stats-panel-header a {
+  font-size: 14px;
+  white-space: nowrap;
+  color: #087ea4;
+}
+
+.stats-panel-header a:hover {
+  text-decoration: underline;
+}
+
+[data-theme="dark"] .stats-panel {
+  background: #2b3039;
+  border-color: #3b414c;
+}
+
+[data-theme="dark"] .stats-panel h2 {
+  color: #eee;
+}
+
+[data-theme="dark"] .app-content .stats-panel p {
+  color: #b4bac6;
+}
+
+[data-theme="dark"] .stats-panel-header a {
+  color: #58c4dc;
+}
+
+@media (max-width: 480px) {
+  .stats-panel {
+    padding: 16px 10px;
+  }
+}

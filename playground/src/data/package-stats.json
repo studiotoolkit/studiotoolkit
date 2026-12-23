@@ -1,0 +1,27 @@
+{
+  "@studiotoolkit/analog-clock": {
+    "version": "1.1.4",
+    "testsPassed": 147,
+    "testsTotal": 147
+  },
+  "@studiotoolkit/color-wheel": {
+    "version": "1.1.2",
+    "testsPassed": 223,
+    "testsTotal": 223
+  },
+  "@studiotoolkit/color-from-image": {
+    "version": "1.1.2",
+    "testsPassed": 36,
+    "testsTotal": 36
+  },
+  "@studiotoolkit/color-palette": {
+    "version": "1.1.2",
+    "testsPassed": 108,
+    "testsTotal": 108
+  },
+  "@studiotoolkit/color-palette-generator": {
+    "version": "1.2.0",
+    "testsPassed": 235,
+    "testsTotal": 235
+  }
+}

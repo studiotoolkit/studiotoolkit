@@ -1,0 +1,42 @@
+[
+  {
+    "name": "@studiotoolkit/analog-clock",
+    "directory": "analog-clock",
+    "image": "/packages/analog-clock.png",
+    "demo": "/build-clock",
+    "description": "A live analog clock React component drawn in SVG. It shows any IANA time zone and ships with 12 watch faces, Arabic or Roman numerals, 7 second-hand motions, light and dark themes and an optional 12h/24h digital readout. SSR-safe and accessible.",
+    "keywords": ["React", "TypeScript", "SVG", "Time zones", "SSR-safe"]
+  },
+  {
+    "name": "@studiotoolkit/color-wheel",
+    "directory": "color-wheel",
+    "image": "/packages/color-wheel.png",
+    "demo": "/build-color-wheel",
+    "description": "An interactive color wheel React component for building color harmonies. Drag or click the handle and it returns a matching set of colors across 7 harmony modes, including complementary, analogous, triadic and square, with saturation and brightness control.",
+    "keywords": ["React", "TypeScript", "Canvas", "Color harmony"]
+  },
+  {
+    "name": "@studiotoolkit/color-from-image",
+    "directory": "color-from-image",
+    "image": "/packages/color-from-image.png",
+    "demo": "/build-color-from-image",
+    "description": "A React component that extracts the dominant colors from an image. Paste, drag and drop, or pass an image URL or file, and it returns a 16-color palette found with K-Means++ clustering in the perceptual OKLab color space.",
+    "keywords": ["React", "TypeScript", "K-Means++", "OKLab"]
+  },
+  {
+    "name": "@studiotoolkit/color-palette",
+    "directory": "color-palette",
+    "image": "/packages/color-palette.png",
+    "demo": "/build-color-palette",
+    "description": "A React component for displaying color palettes. Pass it named lists of hex colors and it draws each one as a titled row of blocks, squares, circles, triangles or a table, with optional hex codes and a copy-to-clipboard button.",
+    "keywords": ["React", "TypeScript", "Swatches", "Copy to clipboard"]
+  },
+  {
+    "name": "@studiotoolkit/color-palette-generator",
+    "directory": "color-palette-generator",
+    "image": "/packages/color-palette-generator.png",
+    "demo": "/build-palette-generator",
+    "description": "A framework-agnostic color palette generator library with 57 algorithms: harmony, contrast and accessibility (WCAG, APCA), perceptual color spaces, data visualization, image quantization, Radium design-system colors and the 60-30-10 rule.",
+    "keywords": ["TypeScript", "WCAG", "OKLCH", "60-30-10", "Tree-shakeable"]
+  }
+]

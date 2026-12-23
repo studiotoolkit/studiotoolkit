@@ -1,4 +1,4 @@
-.PHONY: help install build dev clean test test-watch test-ui test-color-wheel test-color-palette test-color-from-image test-analog-clock lint lint-fix format format-check check-deps update-deps publish check-pnpm install-pnpm
+.PHONY: help install build dev update-stats clean test test-watch test-ui test-color-wheel test-color-palette test-color-from-image test-analog-clock lint lint-fix format format-check check-deps update-deps publish check-pnpm install-pnpm
 
 # Default target
 .DEFAULT_GOAL := help
@@ -96,6 +96,9 @@ dev-playground: ## Run playground in dev mode
 build-playground: ## Build playground
 	@echo "$(CYAN)Building playground...$(NC)"
 	pnpm --filter colors build
+
+update-stats: check-pnpm ## Run all tests and refresh the landing page test counts
+	pnpm --filter colors update-stats
 
 clean: ## Clean all build artifacts
 	@echo "$(CYAN)Cleaning build artifacts...$(NC)"

@@ -26,25 +26,40 @@ export default function Header() {
         <NavLink to="/" className="header-logo-link">
           <img
             src="/studio-toolkit-logo.png"
-            alt="Studio Toolkit"
+            alt=""
             className="header-logo-img"
           />
+          <span className="header-name">
+            Studio <span className="header-name-accent">Toolkit</span>
+          </span>
           <span className="header-version">v{__APP_VERSION__}</span>
         </NavLink>
 
         <nav className="header-nav">
           {/* Demo — solo */}
           <div className="nav-group">
-            <NavLink to="/demo-all">Demo</NavLink>
+            <NavLink to="/demo-all" className="menu-pink">
+              Demo
+            </NavLink>
           </div>
 
           {/* Build tools */}
           <div className="nav-group nav-group--build">
-            <NavLink to="/build-color-wheel">Color Wheel</NavLink>
-            <NavLink to="/build-color-from-image">Color From Image</NavLink>
-            <NavLink to="/build-palette-generator">Palette Generator</NavLink>
-            <NavLink to="/build-color-palette">Color Palette</NavLink>
-            <NavLink to="/build-clock">Clock</NavLink>
+            <NavLink to="/build-color-wheel" className="menu-purple">
+              Color Wheel
+            </NavLink>
+            <NavLink to="/build-color-from-image" className="menu-blue">
+              Color From Image
+            </NavLink>
+            <NavLink to="/build-palette-generator" className="menu-teal">
+              Palette Generator
+            </NavLink>
+            <NavLink to="/build-color-palette" className="menu-green">
+              Color Palette
+            </NavLink>
+            <NavLink to="/build-clock" className="menu-orange">
+              Clock
+            </NavLink>
           </div>
 
           {/* Help dropdown */}
